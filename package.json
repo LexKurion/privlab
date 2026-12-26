@@ -38,5 +38,17 @@
     "hmac",
     "zero-dependency",
     "lexkurion"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
   ]
 }
