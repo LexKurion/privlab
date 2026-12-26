@@ -4,7 +4,7 @@
   "description": "100% client-side, zero-server DevTools workbench: Prompt Leak Scanner, Postgres Lock Analyzer, MCP Token Inspector & Web Crypto HMAC-SHA256 Verifier.",
   "type": "module",
   "license": "MIT",
-  "author": "LexKurion <contact@lexkurion.co>",
+  "author": "LexKurion <contact@lexkurion.com>",
   "homepage": "https://lexkurion.com/lab.html",
   "repository": {
     "type": "git",
