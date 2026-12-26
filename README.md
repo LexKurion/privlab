@@ -18,6 +18,20 @@
 
 ---
 
+<p align="center">
+  <img src="./assets/demo.svg" width="820" alt="PrivLab 8 zero-server browser DevTools" />
+</p>
+
+### 8 Live Zero-Server Tools on `lexkurion.com`
+
+- [Prompt Leak Scanner](https://www.lexkurion.com/prompt-leak-scanner.html)
+- [Postgres Lock Analyzer](https://www.lexkurion.com/postgres-lock-analyzer.html)
+- [MCP Token Inspector](https://www.lexkurion.com/mcp-token-inspector.html)
+- [Webhook HMAC Verifier](https://www.lexkurion.com/webhook-hmac-verifier.html)
+- [MCP Config Converter](https://www.lexkurion.com/mcp-config-converter.html)
+- [JWT Inspector](https://www.lexkurion.com/jwt-inspector.html)
+- [.env Redactor & Diff](https://www.lexkurion.com/env-redactor-diff.html)
+- [LLM & MCP Cost Calculator](https://www.lexkurion.com/llm-token-cost-calculator.html)
 
 ### Run instantly with `npx`
 

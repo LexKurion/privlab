@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="PrivLab 8 zero-server tools showcase">
+  <style>
+    .bg { fill: #f8fafc; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; fill: #0f172a; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pulse { animation: p 2.8s ease-in-out infinite; }
+    @keyframes p { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+  </style>
+  <rect class="bg" width="820" height="340" rx="16" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h" font-size="22">PrivLab — 8 Zero-Server Browser DevTools</text>
+  <rect x="614" y="26" width="176" height="28" rx="14" fill="#d1fae5" stroke="#34d399" class="pulse"/>
+  <text x="702" y="45" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#047857">0 NETWORK REQUESTS</text>
+  <text x="32" y="72" class="s" font-size="13">Pure client-side JavaScript &amp; Web Crypto API · Zero uploads · Zero cookies · MIT License</text>
+
+  <rect class="card" x="32" y="96" width="180" height="82" rx="12"/><rect x="46" y="110" width="28" height="5" rx="2.5" fill="#0284c7"/><text x="46" y="138" class="h" font-size="13">Prompt Leak Scanner</text><text x="46" y="158" class="s" font-size="11">API keys, PEMs &amp; PII</text>
+  <rect class="card" x="224" y="96" width="180" height="82" rx="12"/><rect x="238" y="110" width="28" height="5" rx="2.5" fill="#10b981"/><text x="238" y="138" class="h" font-size="13">Postgres Lock Analyzer</text><text x="238" y="158" class="s" font-size="11">Zero-downtime DDL</text>
+  <rect class="card" x="416" y="96" width="180" height="82" rx="12"/><rect x="430" y="110" width="28" height="5" rx="2.5" fill="#6366f1"/><text x="430" y="138" class="h" font-size="13">MCP Token Inspector</text><text x="430" y="158" class="s" font-size="11">Tokens + readOnlyHint</text>
+  <rect class="card" x="608" y="96" width="180" height="82" rx="12"/><rect x="622" y="110" width="28" height="5" rx="2.5" fill="#0ea5e9"/><text x="622" y="138" class="h" font-size="13">Webhook HMAC Verifier</text><text x="622" y="158" class="s" font-size="11">GitHub &amp; Stripe Crypto</text>
+
+  <rect class="card" x="32" y="190" width="180" height="82" rx="12"/><rect x="46" y="204" width="28" height="5" rx="2.5" fill="#4f46e5"/><text x="46" y="232" class="h" font-size="13">MCP Config Converter</text><text x="46" y="252" class="s" font-size="11">Claude ↔ Cursor ↔ Codex</text>
+  <rect class="card" x="224" y="190" width="180" height="82" rx="12"/><rect x="238" y="204" width="28" height="5" rx="2.5" fill="#0891b2"/><text x="238" y="232" class="h" font-size="13">JWT Inspector</text><text x="238" y="252" class="s" font-size="11">Offline alg:none &amp; exp</text>
+  <rect class="card" x="416" y="190" width="180" height="82" rx="12"/><rect x="430" y="204" width="28" height="5" rx="2.5" fill="#059669"/><text x="430" y="232" class="h" font-size="13">.env Redactor &amp; Diff</text><text x="430" y="252" class="s" font-size="11">Safe key-level diff</text>
+  <rect class="card" x="608" y="190" width="180" height="82" rx="12"/><rect x="622" y="204" width="28" height="5" rx="2.5" fill="#d97706"/><text x="622" y="232" class="h" font-size="13">LLM Cost Calculator</text><text x="622" y="252" class="s" font-size="11">Isolate MCP overhead</text>
+
+  <rect x="32" y="286" width="756" height="36" rx="10" fill="#0f172a"/>
+  <text x="50" y="309" class="mono" font-size="13" fill="#a7f3d0">$ open https://www.lexkurion.com/lab.html</text>
+  <text x="770" y="309" text-anchor="end" class="mono" font-size="12" fill="#bae6fd">npx -y @lexkurion/privlab</text>
+</svg>
