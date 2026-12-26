@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PrivLab — Zero-Server Developer Workbench</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>PrivLab</h1>
+      <p>Zero-server DevTools workbench — every check executes 100% inside your browser.</p>
+    </div>
+    <span class="pill">0 Network Requests · 100% Local</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="leaks" class="active">Prompt Leak Scanner</button>
+    <button data-tab="sql">Postgres Lock Analyzer</button>
+    <button data-tab="mcp">MCP Token Inspector</button>
+    <button data-tab="webhook">Webhook HMAC Verifier</button>
+  </div>
+  <section id="panel"></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

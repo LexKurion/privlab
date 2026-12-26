@@ -1,0 +1,42 @@
+{
+  "name": "@lexkurion/privlab",
+  "version": "0.1.0",
+  "description": "100% client-side, zero-server DevTools workbench: Prompt Leak Scanner, Postgres Lock Analyzer, MCP Token Inspector & Web Crypto HMAC-SHA256 Verifier.",
+  "type": "module",
+  "license": "MIT",
+  "author": "LexKurion <contact@lexkurion.co>",
+  "homepage": "https://lexkurion.com/lab.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LexKurion/privlab.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/lexkurion"
+  },
+  "bin": {
+    "privlab": "bin/privlab.js"
+  },
+  "exports": {
+    ".": "./src/analyzers.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node bin/privlab.js"
+  },
+  "keywords": [
+    "privacy",
+    "devtools",
+    "offline",
+    "security",
+    "postgresql",
+    "mcp",
+    "webhook",
+    "hmac",
+    "zero-dependency",
+    "lexkurion"
+  ]
+}
