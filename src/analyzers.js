@@ -1,15 +1,15 @@
 // Shared 100% client-side analyzers (zero network requests, works in browsers & Node 22+).
 
 const LEAK_RULES = [
-  { name: "private-key", severity: "critical", rx: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/g },
+  { name: "private-key", severity: "critical", rx: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----(?:[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----|(?=(?:\\[rn]|\s)*(?:(?:Proc-Type|Version|Comment):|[A-Za-z0-9+\/=]{16}))[\s\S]*)?/g },
   { name: "aws-access-key", severity: "critical", rx: /\bAKIA[0-9A-Z]{16}\b/g },
   { name: "openai-style-key", severity: "critical", rx: /\bsk-[A-Za-z0-9_-]{18,}\b/g },
-  { name: "github-token", severity: "critical", rx: /\bgh[pousr]_[A-Za-z0-9]{20,}\b/g },
+  { name: "github-token", severity: "critical", rx: /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})\b/g },
   { name: "google-api-key", severity: "high", rx: /\bAIza[0-9A-Za-z_-]{20,}\b/g },
   { name: "slack-token", severity: "high", rx: /\bxox[baprs]-[A-Za-z0-9-]{12,}\b/g },
   { name: "jwt-token", severity: "high", rx: /\beyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{8,}\b/g },
-  { name: "env-secret-assignment", severity: "medium", rx: /\b[A-Z0-9_]*(SECRET|TOKEN|PASSWORD|API_KEY)\s*=\s*["']?[^\s"']{6,}["']?/gi },
-  { name: "email-address", severity: "low", rx: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+  { name: "env-secret-assignment", severity: "medium", rx: /\b[A-Z0-9_]*(SECRET|TOKEN|PASSWORD|API_KEY)\s*=\s*(?!["']?\$\{?[A-Za-z_])(?:"[^"\n]{6,}"|'[^'\n]{6,}'|["']?[^\s"']{6,}["']?)/gi },
+  { name: "email-address", severity: "low", rx: /\b[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}\b/g },
 ];
 
 export function scanLeaks(text) {
@@ -37,9 +37,23 @@ export function scanLeaks(text) {
   return { count: findings.length, findings, redacted };
 }
 
+// Splits on ";" outside quotes and comments, so a statement may span lines.
+function sqlStatements(sql) {
+  const code = sql.replace(/('[^']*'|"[^"]*")|--[^\n]*|\/\*[\s\S]*?\*\//g, (match, quoted) => quoted ?? match.replace(/[^\n]/g, " "));
+  const statements = [];
+  let line = 1;
+  let seen = 0;
+  for (const match of code.matchAll(/(?:'[^']*'|"[^"]*"|[^;'"]+|['"])+/g)) {
+    const start = match.index + match[0].length - match[0].trimStart().length;
+    line += code.slice(seen, start).split("\n").length - 1;
+    seen = start;
+    statements.push({ line, text: match[0].replace(/\s+/g, " ").trim() });
+  }
+  return statements;
+}
+
 export function analyzePostgresSql(sql) {
   const issues = [];
-  const lines = sql.split(/\r?\n/);
   const rules = [
     {
       rx: /\bCREATE\s+(?:UNIQUE\s+)?INDEX\b(?!.*\bCONCURRENTLY\b)/i,
@@ -92,12 +106,10 @@ export function analyzePostgresSql(sql) {
     },
   ];
 
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line || line.startsWith("--")) continue;
+  for (const { line, text } of sqlStatements(sql)) {
     for (const rule of rules) {
-      if (rule.rx.test(line)) {
-        issues.push({ line: i + 1, severity: rule.severity, title: rule.title, detail: rule.detail, fix: rule.fix });
+      if (rule.rx.test(text)) {
+        issues.push({ line, severity: rule.severity, title: rule.title, detail: rule.detail, fix: rule.fix });
       }
     }
   }

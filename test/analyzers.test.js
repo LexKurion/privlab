@@ -47,3 +47,36 @@ test("signWebhook & verifyWebhook round-trip Stripe HMAC-SHA256", async () => {
   const ok = await verifyWebhook({ payload, secret: "whsec_123", signature: sig.headerValue, format: "stripe" });
   assert.equal(ok.valid, true);
 });
+
+test("redacted copy drops whole key blocks, fine-grained tokens, and quoted passwords", () => {
+  const pem = "-----BEGIN PRIVATE KEY-----\nMIIFAKEKEYBODY0000\n-----END PRIVATE KEY-----";
+  const pat = `github_pat_${"A".repeat(40)}`;
+  const r = scanLeaks(`${pem}\n${pat}\nDB_PASSWORD="correct horse battery"\nkeep me`);
+  for (const secret of ["MIIFAKE", "END PRIVATE", pat, "horse", "battery"]) assert.equal(r.redacted.includes(secret), false, secret);
+  assert.ok(r.redacted.includes("keep me"));
+  assert.deepEqual(r.findings.map(f => f.rule), ["private-key", "github-token", "env-secret-assignment"]);
+  assert.equal(scanLeaks("-----BEGIN RSA PRIVATE KEY-----\nMIIFAKEKEYBODY0000").redacted.includes("MIIFAKE"), false);
+});
+
+test("ordinary text and placeholders stay clean", () => {
+  const text = 'token count = 1200\nAPI_KEY=${API_KEY}\nTOKEN="${TOKEN}"\nPASSWORD=$DB_PASSWORD';
+  assert.equal(scanLeaks(text).count, 0);
+  const prose = "Look for -----BEGIN PRIVATE KEY----- in the logs.\nkeep me";
+  assert.ok(scanLeaks(prose).redacted.includes("keep me"));
+});
+
+test("analyzePostgresSql reads statements that span lines", () => {
+  const r = analyzePostgresSql("-- header; comment\nALTER TABLE invoices\n  ALTER COLUMN amount TYPE bigint;\n/* DROP TABLE no; */\nDROP\nTABLE x;");
+  assert.deepEqual(r.issues.map(i => [i.line, i.title]), [[2, "ALTER COLUMN TYPE rewrites table"], [5, "DROP TABLE is destructive"]]);
+  assert.equal(analyzePostgresSql("CREATE INDEX\n  CONCURRENTLY idx ON t (a);").safe, true);
+  assert.equal(analyzePostgresSql("SELECT 'a--b'; DROP TABLE x;").issues.length, 1);
+});
+
+test("stays fast on large blank and dotted input", () => {
+  for (const text of ["\n".repeat(200_000), "a.".repeat(100_000)]) {
+    const start = performance.now();
+    scanLeaks(text);
+    analyzePostgresSql(text);
+    assert.ok(performance.now() - start < 1500);
+  }
+});
